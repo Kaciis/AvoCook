@@ -92,6 +92,7 @@ function buildExtractionPrompt(userLocale: string): string {
     es: "Spanish",
     it: "Italian",
     da: "Danish",
+    cs: "Czech",
     pl: "Polish",
   };
   const language = langMap[userLocale.split("-")[0]] ?? "the user's language";
@@ -140,6 +141,7 @@ export function buildTextPrompt(userLocale: string, userPrompt: string): string 
     es: "Spanish",
     it: "Italian",
     da: "Danish",
+    cs: "Czech",
     pl: "Polish",
   };
   const language = langMap[userLocale.split("-")[0]] ?? "the user's language";

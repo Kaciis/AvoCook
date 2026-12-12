@@ -10,7 +10,8 @@
       "de": "./locales/de.json",
       "es": "./locales/es.json",
       "it": "./locales/it.json",
-      "da": "./locales/da.json"
+      "da": "./locales/da.json",
+      "cs": "./locales/cs.json"
     },
     "orientation": "default",
     "userInterfaceStyle": "automatic",
@@ -170,7 +171,8 @@
               "de",
               "es",
               "it",
-              "da"
+              "da",
+              "cs"
             ],
             "android": [
               "fr",
@@ -178,7 +180,8 @@
               "de",
               "es",
               "it",
-              "da"
+              "da",
+              "cs"
             ]
           }
         }

@@ -14,6 +14,7 @@ import de from "../i18n/locales/de";
 import es from "../i18n/locales/es";
 import itLocale from "../i18n/locales/it";
 import da from "../i18n/locales/da";
+import cs from "../i18n/locales/cs";
 
 const resources: Record<string, { translation: unknown }> = {
   fr,
@@ -22,6 +23,7 @@ const resources: Record<string, { translation: unknown }> = {
   es,
   it: itLocale,
   da,
+  cs,
 };
 const mocks = vi.hoisted(() => ({
   language: "fr",
@@ -179,7 +181,7 @@ afterEach(async () => {
 });
 
 describe("fridge recipe workflow", () => {
-  it.each(["fr", "en", "de", "es", "it", "da"])(
+  it.each(["fr", "en", "de", "es", "it", "da", "cs"])(
     "renders and completes the text-to-editable-draft path in %s without missing labels",
     async (language) => {
       mocks.language = language;

@@ -9,6 +9,7 @@ const root = fileURLToPath(new URL("../../", import.meta.url));
 const source = readFileSync(resolve(root, "site/main.js"), "utf8");
 const html = readFileSync(resolve(root, "site/index.html"), "utf8");
 const translations = runInNewContext(`${source.split("function readPreference")[0]}; translations`) as Record<string, Record<string, string>>;
+const screenshotLanguages = runInNewContext(`${source.split("function readPreference")[0]}; SCREENSHOT_LANGUAGES`) as string[];
 
 function browser(options: { search?: string; storageBlocked?: boolean } = {}) {
   const stored = new Map<string, string>();
@@ -94,7 +95,7 @@ describe("public website and documentation", () => {
     expect(existsSync(resolve(root, "assets", page.image.src))).toBe(true);
   });
 
-  it("recovers hidden screenshots on a language change and uses Danish images for Danish", () => {
+  it("recovers hidden screenshots on a language change and uses Danish images for Danish and English ones where none exist", () => {
     const page = browser();
     page.run('applyLanguage("fr")');
     page.image.onerror();
@@ -104,7 +105,10 @@ describe("public website and documentation", () => {
     page.image.onload();
     expect(page.image.style.display).toBe("");
     expect(page.image.nextElementSibling.style.display).toBe("none");
-    for (const language of Object.keys(translations)) {
+    page.run('applyLanguage("cs")');
+    expect(page.image.src).toBe("screenshots/en/recipe.png");
+    expect(screenshotLanguages.every((language) => language in translations)).toBe(true);
+    for (const language of screenshotLanguages) {
       for (const [, template] of html.matchAll(/data-i18n-img="([^"]+)"/g)) {
         const path = template.replace("{lang}", language);
         expect(existsSync(resolve(root, "assets", path)), `${language}:${path}`).toBe(true);
@@ -122,7 +126,7 @@ describe("public website and documentation", () => {
     expect(() => valid.run('applyLanguage("__proto__")')).not.toThrow();
   });
 
-  it("keeps local README links and screenshot paths valid in all six languages", () => {
+  it("keeps local README links and screenshot paths valid in every language", () => {
     for (const lang of Object.keys(translations)) {
       const path = resolve(root, lang === "en" ? "README.md" : `docs/${lang}/README.md`);
       const markdown = readFileSync(path, "utf8");

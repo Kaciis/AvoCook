@@ -13,7 +13,7 @@ describe("generated voice permissions", () => {
     for (const key of ["NSMicrophoneUsageDescription", "NSSpeechRecognitionUsageDescription"]) {
       expect(ios[key]).toEqual(expect.any(String));
       expect(ios[key].trim().length).toBeGreaterThan(20);
-      expect(Object.keys(config.locales).sort()).toEqual(["da", "de", "en", "es", "fr", "it"]);
+      expect(Object.keys(config.locales).sort()).toEqual(["cs", "da", "de", "en", "es", "fr", "it"]);
       for (const file of Object.values(config.locales) as string[]) {
         const localized = JSON.parse(readFileSync(path.resolve(root, file), "utf8"));
         expect(localized[key]?.trim().length).toBeGreaterThan(20);

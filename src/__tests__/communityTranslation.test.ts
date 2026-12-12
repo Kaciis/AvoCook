@@ -64,7 +64,7 @@ describe("communityTranslation", () => {
   });
 
   it("resolves regional locales", () => {
-    for (const [locale, language] of [["fr-FR", "fr"], ["fr-CA", "fr"], ["de-DE", "de"], ["en-US", "en"], ["es-ES", "es"], ["it-IT", "it"], ["da-DK", "da"]]) {
+    for (const [locale, language] of [["fr-FR", "fr"], ["fr-CA", "fr"], ["de-DE", "de"], ["en-US", "en"], ["es-ES", "es"], ["it-IT", "it"], ["da-DK", "da"], ["cs-CZ", "cs"]]) {
       expect(resolveAppLanguage(locale)).toBe(language);
     }
     expect(resolveAppLanguage("unknown-lang")).toBe("en");

@@ -119,6 +119,7 @@ function CookingSteps({
         es: "es-ES",
         it: "it-IT",
         da: "da-DK",
+        cs: "cs-CZ",
       } as Record<string, string>
     )[i18n.language.split("-")[0]] ?? "en-US";
   const voice = useCookingVoice(locale, (command) => {

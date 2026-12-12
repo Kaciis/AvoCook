@@ -37,7 +37,7 @@ export type SommelierInput = {
 };
 export type SommelierAnswer = { answer: string; wines: Wine[] };
 
-const LANGUAGES = { fr: "French", en: "English", de: "German", es: "Spanish", it: "Italian", da: "Danish" } as const;
+const LANGUAGES = { fr: "French", en: "English", de: "German", es: "Spanish", it: "Italian", da: "Danish", cs: "Czech" } as const;
 /** Enough for a real cellar, small enough for free plans. */
 export const MAX_CONTEXT_WINES = 60;
 const MAX_QUESTION = 600;

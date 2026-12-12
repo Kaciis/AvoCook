@@ -16,6 +16,7 @@ const languages = {
   es: "Spanish",
   it: "Italian",
   da: "Danish",
+  cs: "Czech",
 };
 export const MAX_FRIDGE_PHOTO_LENGTH = 6_000_000;
 export class FridgeResponseError extends Error {

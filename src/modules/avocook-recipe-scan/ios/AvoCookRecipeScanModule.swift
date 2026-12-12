@@ -73,7 +73,7 @@ public class AvoCookRecipeScanModule: Module {
     }
   }
 
-  private static let languages = ["fr-FR", "en-US", "de-DE", "es-ES", "it-IT", "da-DK"]
+  private static let languages = ["fr-FR", "en-US", "de-DE", "es-ES", "it-IT", "da-DK", "cs-CZ"]
 
   /// Lines with boxes in 0–1 page coordinates, top-left origin, as the JS side expects.
   static func recognize(_ image: CGImage, orientation: CGImagePropertyOrientation) async throws -> [[String: Any]] {

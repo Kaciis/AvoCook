@@ -4,7 +4,8 @@ export const SUPPORTED_LANGUAGES = [
   { value: "de", nativeName: "Deutsch", shortLabel: "DE" },
   { value: "es", nativeName: "Español", shortLabel: "ES" },
   { value: "it", nativeName: "Italiano", shortLabel: "IT" },
-  { value: "da", nativeName: "Dansk", shortLabel: "DA" }
+  { value: "da", nativeName: "Dansk", shortLabel: "DA" },
+  { value: "cs", nativeName: "Čeština", shortLabel: "CS" }
 ] as const;
 
 export type AppLanguage = (typeof SUPPORTED_LANGUAGES)[number]["value"];

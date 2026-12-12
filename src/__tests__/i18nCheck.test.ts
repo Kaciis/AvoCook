@@ -9,6 +9,7 @@ import de from "../i18n/locales/de";
 import es from "../i18n/locales/es";
 import itLocale from "../i18n/locales/it";
 import da from "../i18n/locales/da";
+import cs from "../i18n/locales/cs";
 import { SUPPORTED_LANGUAGES, resolveAppLanguage } from "../i18n/languages";
 import { RELEASE_NOTE_KEYS } from "../features/updates/releaseNotes";
 import { APP_VERSION } from "../version";
@@ -22,7 +23,7 @@ function flatten(object: Record<string, unknown>, prefix = ""): Record<string, s
   }));
 }
 
-const resources = { en, fr, de, es, it: itLocale, da };
+const resources = { en, fr, de, es, it: itLocale, da, cs };
 const reference = flatten(en.translation);
 const variables = (value: string) => [...value.matchAll(/\{\{\s*([^}]+?)\s*\}\}/g)].map((match) => match[1]).sort();
 const sourceRoot = fileURLToPath(new URL("../", import.meta.url));
@@ -83,13 +84,20 @@ describe("translations before release", () => {
 
   it.each(Object.entries(resources))("preserves all keys, text and interpolation variables in %s", (language, resource) => {
     const locale = flatten(resource.translation);
-    expect(Object.keys(locale).sort()).toEqual(Object.keys(reference).sort());
+    // Languages with more plural forms than English (Czech "few") may add them next to an English plural.
+    const categories = new Intl.PluralRules(language).resolvedOptions().pluralCategories;
+    const extraPlural = (key: string) => {
+      const match = key.match(/^(.*)_([a-z]+)$/);
+      return !!match && !(key in reference) && `${match[1]}_one` in reference && (categories as string[]).includes(match[2]);
+    };
+    expect(Object.keys(locale).filter((key) => !extraPlural(key)).sort()).toEqual(Object.keys(reference).sort());
     for (const [key, value] of Object.entries(locale)) {
       expect(typeof value, `${language}:${key}`).toBe("string");
       if (!["editor.ingredientPlaceholder", "editor.instructionPlaceholder"].includes(key)) {
         expect(value.trim(), `${language}:${key}`).not.toBe("");
       }
-      expect(variables(value), `${language}:${key}`).toEqual(variables(reference[key]));
+      const referenceKey = extraPlural(key) ? `${key.replace(/_[a-z]+$/, "")}_other` : key;
+      expect(variables(value), `${language}:${key}`).toEqual(variables(reference[referenceKey]));
       expect(value, `${language}:${key}`).not.toMatch(/\uFFFD|\{\{[^}]*$/);
     }
   });
@@ -144,7 +152,7 @@ describe("translations before release", () => {
     }
   });
 
-  it.each([["fr-FR", "fr"], ["de_AT", "de"], [" DA-dk ", "da"], ["zh", "en"], [null, "en"]])("resolves device language %s to %s", (input, expected) => {
+  it.each([["fr-FR", "fr"], ["de_AT", "de"], [" DA-dk ", "da"], ["cs-CZ", "cs"], ["zh", "en"], [null, "en"]])("resolves device language %s to %s", (input, expected) => {
     expect(resolveAppLanguage(input)).toBe(expected);
   });
 });
