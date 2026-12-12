@@ -53,8 +53,8 @@ export function useMoney() {
   };
 }
 
-/** Danish users pay in kroner; the other app languages in euros by default. */
-export const currencyFor = (language: string) => (language.startsWith("da") ? "DKK" : "EUR");
+/** Danish users pay in kroner, Czech users in koruny; the other app languages in euros by default. */
+export const currencyFor = (language: string) => (language.startsWith("da") ? "DKK" : language.startsWith("cs") ? "CZK" : "EUR");
 
 /** The add sheet: label, barcode or sticker, invoice, spreadsheet or by hand. */
 export function AddWineSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {

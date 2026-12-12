@@ -117,7 +117,7 @@ export async function disablePantryInventory(account: string, update: (change: (
 
 /** An inventory whose name says it holds wine, in any of the app languages. */
 export function findCellarInventory<T extends { name: string }>(inventories: T[]): T | undefined {
-  return inventories.find((inventory) => /\b(cave|cellar|keller|bodega|cantina|kælder|vinkælder|wine|vin|vino|wein)\b/i.test(inventory.name));
+  return inventories.find((inventory) => /\b(cave|cellar|keller|bodega|cantina|kælder|vinkælder|wine|vin|vino|wein|sklep|sklípek|víno)\b/i.test(inventory.name));
 }
 
 /**

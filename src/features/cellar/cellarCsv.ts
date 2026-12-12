@@ -5,39 +5,39 @@ import { WINE_COLORS, type Wine, type WineColor, type WineDraft } from "./types"
 /**
  * Spreadsheet import and export. Excel, Numbers, LibreOffice and most cellar
  * apps (CellarTracker, Vivino exports…) can save CSV: columns are recognised
- * by their name in six languages, whatever their order.
+ * by their name in every app language, whatever their order.
  */
 export type CsvField =
   | "name" | "producer" | "appellation" | "region" | "country" | "color" | "vintage" | "quantity"
   | "price" | "value" | "location" | "grapes" | "size" | "from" | "until" | "notes" | "barcode";
 
 const HEADERS: Record<CsvField, string[]> = {
-  name: ["name", "nom", "vin", "wine", "cuvee", "wein", "vino", "label", "etiquette", "designation", "produit", "product"],
-  producer: ["producer", "producteur", "domaine", "chateau", "winery", "weingut", "bodega", "productor", "produttore", "producent", "vigneron", "maker"],
-  appellation: ["appellation", "aoc", "aop", "igp", "denomination", "lage", "denominacion", "denominazione", "subregion"],
-  region: ["region", "regione", "anbaugebiet", "area"],
-  country: ["country", "pays", "land", "pais", "paese"],
-  color: ["color", "colour", "couleur", "type", "farbe", "tipo", "farve", "categorie", "category"],
-  vintage: ["vintage", "millesime", "annee", "year", "jahrgang", "anada", "cosecha", "annata", "argang", "aar"],
-  quantity: ["quantity", "quantite", "qte", "qty", "bouteilles", "bottles", "stock", "nombre", "menge", "anzahl", "cantidad", "quantita", "antal", "count"],
-  price: ["price", "prix", "prix d achat", "purchase price", "cost", "cout", "preis", "precio", "prezzo", "pris", "kaufpreis"],
-  value: ["value", "valeur", "estimated value", "valeur estimee", "wert", "valor", "valore", "vaerdi"],
-  location: ["location", "emplacement", "casier", "rack", "bin", "lagerort", "ubicacion", "posizione", "placering", "cave", "cellar"],
-  grapes: ["grapes", "cepages", "cepage", "varietal", "variety", "rebsorte", "uva", "uvas", "druer", "masterVarietal"],
-  size: ["size", "contenance", "format", "volume", "flaschengrosse", "formato", "storrelse"],
-  from: ["from", "a boire a partir de", "boire a partir", "begin", "beginconsume", "drink from", "trinkreif ab", "desde", "da bere dal", "drikkes fra", "apogee debut"],
-  until: ["until", "a boire avant", "boire avant", "end", "endconsume", "drink by", "drink until", "trinken bis", "hasta", "entro", "drikkes senest", "apogee fin", "garde"],
-  notes: ["notes", "note", "commentaire", "comments", "remarques", "notiz", "notas", "commento", "bemaerkning"],
-  barcode: ["barcode", "ean", "code barre", "code barres", "gtin", "upc", "strichcode"],
+  name: ["name", "nom", "vin", "wine", "cuvee", "wein", "vino", "label", "etiquette", "designation", "produit", "product", "nazev"],
+  producer: ["producer", "producteur", "domaine", "chateau", "winery", "weingut", "bodega", "productor", "produttore", "producent", "vigneron", "maker", "vinar", "vinarstvi", "vyrobce"],
+  appellation: ["appellation", "aoc", "aop", "igp", "denomination", "lage", "denominacion", "denominazione", "subregion", "apelace"],
+  region: ["region", "regione", "anbaugebiet", "area", "oblast", "vinarska oblast"],
+  country: ["country", "pays", "land", "pais", "paese", "zeme"],
+  color: ["color", "colour", "couleur", "type", "farbe", "tipo", "farve", "categorie", "category", "barva", "typ"],
+  vintage: ["vintage", "millesime", "annee", "year", "jahrgang", "anada", "cosecha", "annata", "argang", "aar", "rocnik"],
+  quantity: ["quantity", "quantite", "qte", "qty", "bouteilles", "bottles", "stock", "nombre", "menge", "anzahl", "cantidad", "quantita", "antal", "count", "mnozstvi", "pocet", "pocet lahvi"],
+  price: ["price", "prix", "prix d achat", "purchase price", "cost", "cout", "preis", "precio", "prezzo", "pris", "kaufpreis", "cena", "nakupni cena"],
+  value: ["value", "valeur", "estimated value", "valeur estimee", "wert", "valor", "valore", "vaerdi", "hodnota"],
+  location: ["location", "emplacement", "casier", "rack", "bin", "lagerort", "ubicacion", "posizione", "placering", "cave", "cellar", "umisteni"],
+  grapes: ["grapes", "cepages", "cepage", "varietal", "variety", "rebsorte", "uva", "uvas", "druer", "masterVarietal", "odrudy", "odruda"],
+  size: ["size", "contenance", "format", "volume", "flaschengrosse", "formato", "storrelse", "objem"],
+  from: ["from", "a boire a partir de", "boire a partir", "begin", "beginconsume", "drink from", "trinkreif ab", "desde", "da bere dal", "drikkes fra", "apogee debut", "pit od"],
+  until: ["until", "a boire avant", "boire avant", "end", "endconsume", "drink by", "drink until", "trinken bis", "hasta", "entro", "drikkes senest", "apogee fin", "garde", "pit do"],
+  notes: ["notes", "note", "commentaire", "comments", "remarques", "notiz", "notas", "commento", "bemaerkning", "poznamky", "poznamka"],
+  barcode: ["barcode", "ean", "code barre", "code barres", "gtin", "upc", "strichcode", "carovy kod"],
 };
 
 const COLOR_VALUES: Record<WineColor, string[]> = {
-  red: ["red", "rouge", "rot", "tinto", "rosso", "rod", "r"],
-  white: ["white", "blanc", "weiss", "blanco", "bianco", "hvid", "b", "w"],
-  rose: ["rose", "rosado", "rosato", "pink"],
-  sparkling: ["sparkling", "petillant", "effervescent", "mousseux", "champagne", "schaumwein", "espumoso", "spumante", "mousserende", "bulles"],
-  sweet: ["sweet", "moelleux", "liquoreux", "doux", "dessert", "suss", "dulce", "dolce", "sod"],
-  fortified: ["fortified", "mute", "vin doux naturel", "vdn", "porto", "port", "likorwein", "generoso", "liquoroso", "hedvin"],
+  red: ["red", "rouge", "rot", "tinto", "rosso", "rod", "cervene", "cervena", "r"],
+  white: ["white", "blanc", "weiss", "blanco", "bianco", "hvid", "bile", "bila", "b", "w"],
+  rose: ["rose", "rosado", "rosato", "pink", "ruzove", "ruzova"],
+  sparkling: ["sparkling", "petillant", "effervescent", "mousseux", "champagne", "schaumwein", "espumoso", "spumante", "mousserende", "bulles", "sumive", "sekt"],
+  sweet: ["sweet", "moelleux", "liquoreux", "doux", "dessert", "suss", "dulce", "dolce", "sod", "sladke"],
+  fortified: ["fortified", "mute", "vin doux naturel", "vdn", "porto", "port", "likorwein", "generoso", "liquoroso", "hedvin", "likerove"],
 };
 
 const fold = (value: string) => foldAppellation(value).replace(/\s+/g, " ").trim();

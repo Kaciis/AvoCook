@@ -92,8 +92,8 @@ export function wineDraftFromText(input: TextLine[], source: DataSource, current
 // ---------- Invoices ----------
 
 const MONEY = /(\d{1,6}(?:[  .]\d{3})*[.,]\d{2})(?!\d)/g;
-const QUANTITY_BEFORE = /(?:^|\s)(\d{1,3})\s*(?:x|×|\*|bt|btl|btles?|bouteilles?|bottles?|cols?|flaschen?|botellas?|bottiglie|flasker)\b/i;
-const QUANTITY_AFTER = /(?:x|×|qt[ée]?|qty|quantit[ée]?|menge|cantidad|antal)\s*:?\s*(\d{1,3})\b/i;
+const QUANTITY_BEFORE = /(?:^|\s)(\d{1,3})\s*(?:x|×|\*|bt|btl|btles?|bouteilles?|bottles?|cols?|flaschen?|botellas?|bottiglie|flasker|l[aá]hev|l[aá]hv(?:e|í|i)?|ks)\b/i;
+const QUANTITY_AFTER = /(?:x|×|qt[ée]?|qty|quantit[ée]?|menge|cantidad|antal|mno[zž]stv[ií]|po[cč]et)\s*:?\s*(\d{1,3})\b/i;
 
 const money = (value: string) => Number(value.replace(/[  ]/g, "").replace(/\.(?=\d{3}(?:\D|$))/g, "").replace(",", "."));
 
