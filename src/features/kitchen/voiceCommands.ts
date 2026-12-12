@@ -19,6 +19,8 @@ const commands: Record<CookingCommand, string[]> = {
     "passaggio successivo",
     "naeste",
     "naeste trin",
+    "dalsi",
+    "dalsi krok",
   ],
   previous: [
     "precedent",
@@ -33,6 +35,9 @@ const commands: Record<CookingCommand, string[]> = {
     "passaggio precedente",
     "forrige",
     "forrige trin",
+    "zpet",
+    "predchozi",
+    "predchozi krok",
   ],
   ingredients: [
     "ingredients",
@@ -41,6 +46,9 @@ const commands: Record<CookingCommand, string[]> = {
     "ingredientes",
     "ingredienti",
     "ingredienser",
+    "suroviny",
+    "ukaz suroviny",
+    "ingredience",
   ],
   timer: [
     "minuteur",
@@ -51,6 +59,9 @@ const commands: Record<CookingCommand, string[]> = {
     "temporizador",
     "avvia timer",
     "start ur",
+    "casovac",
+    "spust casovac",
+    "spustit casovac",
   ],
   stop: [
     "arreter l ecoute",
@@ -59,6 +70,9 @@ const commands: Record<CookingCommand, string[]> = {
     "dejar de escuchar",
     "interrompi ascolto",
     "stop med at lytte",
+    "prestan poslouchat",
+    "prestante poslouchat",
+    "prestat poslouchat",
   ],
 };
 export function cookingCommand(text: string): CookingCommand | null {

@@ -23,7 +23,7 @@ export type ParsedRecipeText = {
 
 const FRACTIONS = "½¼¾⅓⅔⅛⅜⅝⅞";
 const STEP_MARKER =
-  /^(?:(?:[eé]tape|step|schritt|paso|passo|trin|fase)\s*\d{1,2}\b\s*[:.)\-–—]?|\d{1,2}\s*[.)\-–—]\s+|\d{1,2}\s*[.)](?=\S))\s*/i;
+  /^(?:(?:[eé]tape|step|schritt|paso|passo|trin|fase|krok)\s*\d{1,2}\b\s*[:.)\-–—]?|\d{1,2}\s*[.)\-–—]\s+|\d{1,2}\s*[.)](?=\S))\s*/i;
 const BULLET = /^[•·▪●○◦■□►▶➢\-–—*+✓]\s*/;
 const SENTENCE_END = /[.!?…:)]$/;
 
@@ -39,6 +39,10 @@ const INGREDIENT_HEADINGS = [
   "you will need",
   "you need",
   "du skal bruge",
+  "suroviny",
+  "ingredience",
+  "potrebujete",
+  "budete potrebovat",
   "was sie brauchen",
   "was du brauchst",
 ];
@@ -74,6 +78,10 @@ const STEP_HEADINGS = [
   "tilberedning",
   "sadan gor du",
   "vejledning",
+  "postup",
+  "postup pripravy",
+  "priprava",
+  "navod",
 ];
 const NOTE_HEADINGS = [
   "astuce",
@@ -102,6 +110,11 @@ const NOTE_HEADINGS = [
   "consigli",
   "noter",
   "gode rad",
+  "poznamka",
+  "poznamky",
+  "tipy",
+  "rada",
+  "rady",
 ];
 
 const PREP_LABELS = [
@@ -121,6 +134,9 @@ const PREP_LABELS = [
   "forberedelsestid",
   "forberedelse",
   "arbejdstid",
+  "doba pripravy",
+  "cas pripravy",
+  "priprava",
 ];
 const COOK_LABELS = [
   "temps de cuisson",
@@ -141,6 +157,12 @@ const COOK_LABELS = [
   "bagetid",
   "kogetid",
   "stegetid",
+  "doba vareni",
+  "cas vareni",
+  "doba peceni",
+  "cas peceni",
+  "vareni",
+  "peceni",
 ];
 const TOTAL_LABELS = [
   "temps total",
@@ -152,19 +174,22 @@ const TOTAL_LABELS = [
   "samlet tid",
   "tid i alt",
   "i alt",
+  "celkovy cas",
+  "celkova doba",
+  "celkem",
 ];
 const YIELD_WORDS =
-  "personnes?|pers\\.?|parts?|portions?|people|persons?|servings?|personen|portionen|stuck|stucke|personas|porciones|raciones|persone|porzioni|personer|portioner|stk\\.?";
+  "personnes?|pers\\.?|parts?|portions?|people|persons?|servings?|personen|portionen|stuck|stucke|personas|porciones|raciones|persone|porzioni|personer|portioner|stk\\.?|porce|porci|osoby|osob|osobu";
 const YIELD_BEFORE = new RegExp(`(\\d{1,2})\\s*(?:a|-|–)?\\s*(?:\\d{1,2}\\s*)?(?:${YIELD_WORDS})\\b`);
 const YIELD_AFTER =
-  /\b(?:pour|for|serves|makes|yield|yields|donne|fur|para|per|til|rendement|portionen|porciones|porzioni|portioner|portions|servings)\s*:?\s*(\d{1,2})\b/;
-const HOURS = "h|heures?|hours?|hrs?|std\\.?|stunden?|horas?|ore|timer?|t";
-const MINUTES = "min\\.?|minutes?|mins|minuten?|minutos?|minuti|minutter|m";
+  /\b(?:pour|for|serves|makes|yield|yields|donne|fur|para|per|til|rendement|portionen|porciones|porzioni|portioner|portions|servings|pro|porce|porci)\s*:?\s*(\d{1,2})\b/;
+const HOURS = "h|heures?|hours?|hrs?|std\\.?|stunden?|horas?|ore|timer?|hod\\.?|hodin[ayu]?|t";
+const MINUTES = "min\\.?|minutes?|mins|minuten?|minutos?|minuti|minutter|minut[ayu]?|m";
 const DURATION = new RegExp(
   `(?:(\\d{1,2})\\s*(?:${HOURS})\\s*(?:(\\d{1,2})\\s*(?:${MINUTES})?)?|(\\d{1,3})\\s*(?:${MINUTES}))(?![a-z])`,
 );
 const QUANTITY_WORDS =
-  "un|une|deux|trois|quatre|cinq|six|sept|huit|dix|douze|quelques|a|an|one|two|three|four|five|six|some|ein|eine|einen|zwei|drei|vier|funf|etwas|uno|una|dos|tres|cuatro|cinco|unas|due|tre|quattro|cinque|qualche|en|et|to|tre|fire|fem|lidt";
+  "un|une|deux|trois|quatre|cinq|six|sept|huit|dix|douze|quelques|a|an|one|two|three|four|five|six|some|ein|eine|einen|zwei|drei|vier|funf|etwas|uno|una|dos|tres|cuatro|cinco|unas|due|tre|quattro|cinque|qualche|en|et|to|tre|fire|fem|lidt|jeden|jedna|jedno|dva|dve|tri|ctyri|pet|sest|par|trochu|spetka";
 const STARTS_WITH_QUANTITY = new RegExp(
   `^(?:\\d+(?:[.,/]\\d+)?|[${FRACTIONS}]|(?:${QUANTITY_WORDS})\\s)`,
   "i",
@@ -252,7 +277,7 @@ function readYield(line: string): number | null {
 }
 
 const METADATA_START = new RegExp(
-  `^(?:${[...TOTAL_LABELS, ...PREP_LABELS, ...COOK_LABELS].join("|")}|pour|for|serves|makes|fur|para|per|til|portions?|servings?)\\b`,
+  `^(?:${[...TOTAL_LABELS, ...PREP_LABELS, ...COOK_LABELS].join("|")}|pour|for|serves|makes|fur|para|per|til|portions?|servings?|pro|pocet porci|porce|porci)\\b`,
 );
 
 /**

@@ -187,7 +187,7 @@ describe("local reminders and voice commands", () => {
       ),
     ).toHaveLength(20);
   });
-  it.each(["suivant", "next step", "weiter", "siguiente", "avanti", "næste"])(
+  it.each(["suivant", "next step", "weiter", "siguiente", "avanti", "næste", "další krok"])(
     "supports the next command in each language: %s",
     (text) => expect(cookingCommand(text)).toBe("next"),
   );
@@ -198,6 +198,7 @@ describe("local reminders and voice commands", () => {
     ["anterior", "ingredientes", "temporizador", "dejar de escuchar"],
     ["indietro", "ingredienti", "timer", "interrompi ascolto"],
     ["forrige", "ingredienser", "timer", "stop med at lytte"],
+    ["zpět", "suroviny", "časovač", "přestaň poslouchat"],
   ])("recognises every advertised command: %s, %s, %s, %s", (...phrases) => {
     expect(phrases.map(cookingCommand)).toEqual(["previous", "ingredients", "timer", "stop"]);
   });

@@ -11,6 +11,7 @@ import de from "../i18n/locales/de";
 import es from "../i18n/locales/es";
 import itLocale from "../i18n/locales/it";
 import da from "../i18n/locales/da";
+import cs from "../i18n/locales/cs";
 
 const mocks = vi.hoisted(() => ({ language: "fr", t: (key: string) => key }));
 vi.mock("react-native", () => ({ View: "View", Pressable: "Pressable" }));
@@ -22,7 +23,7 @@ vi.mock("../components/PrimaryButton", () => ({ PrimaryButton: "Button" }));
 vi.mock("../components/SegmentedControl", () => ({ SegmentedControl: "Segments" }));
 vi.mock("../components/TextField", () => ({ TextField: "Input" }));
 vi.mock("../screens/StockExpiryField", () => ({ StockExpiryField: "Date" }));
-const resources = { en, fr, de, es, it: itLocale, da };
+const resources = { en, fr, de, es, it: itLocale, da, cs };
 const searches = [
   ["fr", "Déjeuner du 30/10/2025"],
   ["en", "Lunch on 30/10/2025"],
@@ -30,6 +31,7 @@ const searches = [
   ["es", "Almuerzo del 30/10/2025"],
   ["it", "Pranzo del 30/10/2025"],
   ["da", "Frokost den 30.10.2025"],
+  ["cs", "Oběd 30. 10. 2025"],
 ] as const;
 const entries: KitchenHistoryEntry[] = [
   ["target", "2025-10-30", "lunch"], ["dinner", "2025-10-30", "dinner"], ["other-day", "2025-10-31", "lunch"],
@@ -46,7 +48,7 @@ async function render(language = "fr") {
   mocks.t = (key: string) => String(i18n.t(key));
   await act(async () => { screen = create(React.createElement(KitchenHistorySection, { entries, ...actions })); });
 }
-describe("meal journal in all six languages", () => {
+describe("meal journal in every app language", () => {
   it.each(searches)("finds the precise lunch by date in %s and shows its year and personal note", async (language, query) => {
     await render(language);
     const search = screen.root.findByType("Input" as never);

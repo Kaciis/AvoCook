@@ -11,20 +11,20 @@ export type KitchenHistoryEntry = {
 export function parseHistorySearch(query: string) {
   let text = query;
   let date: string | undefined;
-  const match = text.match(/\b(\d{4})-(\d{2})-(\d{2})\b|\b(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4})\b/);
+  const match = text.match(/\b(\d{4})-(\d{2})-(\d{2})\b|\b(\d{1,2})(?:[/\-]|\.\s?)(\d{1,2})(?:[/\-]|\.\s?)(\d{4})\b/);
   if (match) {
     date = match[1] ? `${match[1]}-${match[2]}-${match[3]}` : `${match[6]}-${match[5].padStart(2, "0")}-${match[4].padStart(2, "0")}`;
     text = text.replace(match[0], " ");
   }
   const words = normalizeFood(text).replace(/[.,:;!?]/g, " ").split(/\s+/);
-  const lunch = ["dejeuner", "midi", "lunch", "mittagessen", "mittag", "almuerzo", "comida", "pranzo", "frokost"];
-  const dinner = ["diner", "soir", "dinner", "abendessen", "abend", "cena", "aftensmad"];
+  const lunch = ["dejeuner", "midi", "lunch", "mittagessen", "mittag", "almuerzo", "comida", "pranzo", "frokost", "obed", "poledne"];
+  const dinner = ["diner", "soir", "dinner", "abendessen", "abend", "cena", "aftensmad", "vecere", "vecer"];
   const slots = new Set<Meal["slot"]>();
   for (const word of words) {
     if (lunch.includes(word)) slots.add("lunch");
     if (dinner.includes(word)) slots.add("dinner");
   }
-  const ignored = date || slots.size ? new Set([...lunch, ...dinner, "du", "le", "la", "de", "des", "au", "on", "the", "of", "for", "am", "vom", "den", "el", "del", "il", "di"]) : new Set<string>();
+  const ignored = date || slots.size ? new Set([...lunch, ...dinner, "du", "le", "la", "de", "des", "au", "on", "the", "of", "for", "am", "vom", "den", "el", "del", "il", "di", "dne", "na", "k"]) : new Set<string>();
   return { date, slots: [...slots], text: words.filter((word) => word && !ignored.has(word)).join(" "), invalidDate: Boolean(date && !validDate(date)) };
 }
 

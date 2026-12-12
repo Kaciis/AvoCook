@@ -171,10 +171,13 @@ const foodNames = [
     "uovo",
     "uova",
     "æg",
+    "vejce",
+    "vajíčko",
+    "vajíčka",
   ],
-  ["lait", "milk", "milch", "leche", "latte", "mælk"],
-  ["farine", "flour", "mehl", "harina", "farina", "mel"],
-  ["beurre", "butter", "mantequilla", "burro", "smør"],
+  ["lait", "milk", "milch", "leche", "latte", "mælk", "mléko"],
+  ["farine", "flour", "mehl", "harina", "farina", "mel", "mouka"],
+  ["beurre", "butter", "mantequilla", "burro", "smør", "máslo"],
   [
     "courgette",
     "courgettes",
@@ -185,6 +188,8 @@ const foodNames = [
     "zucchina",
     "zucchine",
     "squash",
+    "cuketa",
+    "cukety",
   ],
   [
     "tomate",
@@ -196,6 +201,8 @@ const foodNames = [
     "pomodori",
     "tomat",
     "tomater",
+    "rajče",
+    "rajčata",
   ],
   [
     "oignon",
@@ -209,6 +216,7 @@ const foodNames = [
     "cipolla",
     "cipolle",
     "løg",
+    "cibule",
   ],
   [
     "carotte",
@@ -223,6 +231,8 @@ const foodNames = [
     "carote",
     "gulerod",
     "gulerødder",
+    "mrkev",
+    "mrkve",
   ],
   [
     "pomme de terre",
@@ -236,13 +246,15 @@ const foodNames = [
     "patate",
     "kartoffel",
     "kartofler",
+    "brambor",
+    "brambory",
   ],
-  ["riz", "rice", "reis", "arroz", "riso", "ris"],
-  ["pates", "pasta", "nudeln"],
-  ["fromage", "cheese", "kase", "queso", "formaggio", "ost"],
-  ["ail", "garlic", "knoblauch", "ajo", "aglio", "hvidløg"],
-  ["sel", "salt", "salz", "sal", "sale"],
-  ["sucre", "sugar", "zucker", "azucar", "zucchero", "sukker"],
+  ["riz", "rice", "reis", "arroz", "riso", "ris", "rýže"],
+  ["pates", "pasta", "nudeln", "těstoviny"],
+  ["fromage", "cheese", "kase", "queso", "formaggio", "ost", "sýr"],
+  ["ail", "garlic", "knoblauch", "ajo", "aglio", "hvidløg", "česnek"],
+  ["sel", "salt", "salz", "sal", "sale", "sůl"],
+  ["sucre", "sugar", "zucker", "azucar", "zucchero", "sukker", "cukr"],
 ];
 for (const names of foodNames)
   for (const name of names) aliases[normalizeFood(name)] = names[0];

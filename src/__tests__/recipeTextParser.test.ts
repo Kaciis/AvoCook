@@ -52,6 +52,7 @@ et enfournez 45 minutes.
     ["es", "Tortitas", "Para 4 personas", "Ingredientes", "Preparación", "200 g de harina", "Bate la harina, los huevos y la leche."],
     ["it", "Pancake", "Per 4 persone", "Ingredienti", "Procedimento", "200 g di farina", "Sbatti la farina, le uova e il latte."],
     ["da", "Pandekager", "Til 4 personer", "Ingredienser", "Fremgangsmåde", "200 g hvedemel", "Pisk mel, æg og mælk sammen."],
+    ["cs", "Palačinky", "Pro 4 osoby", "Suroviny", "Postup", "200 g hladké mouky", "Prošlehejte mouku, vejce a mléko."],
   ])("reads headings in %s", (_locale, title, servings, ingredients, steps, firstIngredient, firstStep) => {
     const { recipe, complete } = parseRecipeText(
       [title, servings, `${ingredients}:`, firstIngredient, "2 eggs / Eier / huevos / uova / æg", `${steps}:`, firstStep, "Cook 2 minutes on each side."].join("\n"),
@@ -77,6 +78,23 @@ Faites mijoter.`);
     expect(recipe.prepTime).toBe("PT30M");
     expect(recipe.cookTime).toBe("PT3H");
     expect(recipe.totalTime).toBe("PT3H30M");
+  });
+
+  it("reads Czech times and servings", () => {
+    const { recipe } = parseRecipeText(`Svíčková
+Doba přípravy: 30 minut
+Doba vaření: 2 hodiny
+Celkový čas: 2 hod 30 min
+Počet porcí: 6
+Suroviny
+1 kg hovězí svíčkové
+Postup přípravy
+Krok 1: Maso opečte.`);
+    expect(recipe.prepTime).toBe("PT30M");
+    expect(recipe.cookTime).toBe("PT2H");
+    expect(recipe.totalTime).toBe("PT2H30M");
+    expect(recipe.recipeYield).toBe(6);
+    expect(recipe.recipeInstructions).toEqual(["Maso opečte."]);
   });
 
   it("keeps the step heading 'Préparation' apart from the prep time", () => {
