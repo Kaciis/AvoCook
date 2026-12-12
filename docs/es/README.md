@@ -1,6 +1,6 @@
 # AvoCook
 
-[English](../../README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Español](README.md) · [Italiano](../it/README.md) · [Dansk](../da/README.md)
+[English](../../README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Español](README.md) · [Italiano](../it/README.md) · [Dansk](../da/README.md) · [Čeština](../cs/README.md)
 
 AvoCook es una aplicación gratuita y de código abierto para iOS y Android. La desarrollo mientras estudio para guardar mis recetas, planificar comidas y facilitarme un poco la cocina de cada día.
 
