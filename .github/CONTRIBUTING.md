@@ -44,7 +44,7 @@ do not cover system permissions or notification delivery on a locked phone.
 
 - TypeScript everywhere — no implicit `any`.
 - Components in `src/components`, screens in `src/screens`, business logic in `src/features`.
-- If you add a user-visible string, add translations for all 6 languages (`src/i18n/locales/`).
+- If you add a user-visible string, add translations for all 7 languages (`src/i18n/locales/`).
 - If you add a network or storage feature, update `PRIVACY.md` and all its translations (`docs/*/PRIVACY.md`).
 
 ## Opening a PR

@@ -23,7 +23,7 @@
 - [ ] `npm run typecheck` passes
 - [ ] `npm test` passes
 - [ ] `npm run lint` passes
-- [ ] User-visible strings are translated in all 5 languages (`src/i18n/locales/`)
+- [ ] User-visible strings are translated in all 7 languages (`src/i18n/locales/`)
 - [ ] `PRIVACY.md` and its translations have been updated if a network or storage feature changed
 - [ ] Tested on a real device or both platforms if relevant
 

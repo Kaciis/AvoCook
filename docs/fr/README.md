@@ -88,7 +88,7 @@ src/
 │   ├── timers/                          # Minuteurs de cuisson
 │   ├── preferences/                     # Paramètres de l'application
 │   └── auth/                            # Authentification Nextcloud
-├── i18n/                                # Internationalisation (i18next, 6 langues)
+├── i18n/                                # Internationalisation (i18next, 7 langues)
 ├── modules/
 │   └── avocook-timer-notifications/     # Module natif pour les notifications minuteur
 └── theme/                               # Couleurs, typographie, styles partagés
@@ -134,7 +134,7 @@ Si AvoCook vous est utile, vous pouvez aider à couvrir les frais :
 
 ## Site web
 
-La vitrine est dans `site/`, avec les textes en six langues dans `site/main.js`. La commande ci-dessous prépare les mêmes fichiers que GitHub Pages, captures comprises. Le site est déployé sur `gh-pages` lors des envois vers `main`, ou via le workflow manuel Deploy site ; un envoi sur cette branche seule ne le publie pas.
+La vitrine est dans `site/`, avec les textes en sept langues dans `site/main.js`. La commande ci-dessous prépare les mêmes fichiers que GitHub Pages, captures comprises. Le site est déployé sur `gh-pages` lors des envois vers `main`, ou via le workflow manuel Deploy site ; un envoi sur cette branche seule ne le publie pas.
 
 ```bash
 node tools/scripts/build-site.mjs

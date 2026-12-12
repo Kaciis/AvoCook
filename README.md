@@ -94,7 +94,7 @@ src/
 │   ├── timers/                    # Cooking timers
 │   ├── preferences/               # App settings
 │   └── auth/                      # Nextcloud authentication
-├── i18n/                          # Internationalisation (i18next, 6 languages)
+├── i18n/                          # Internationalisation (i18next, 7 languages)
 ├── modules/
 │   ├── avocook-native-controls/     # Native iOS tab bar
 │   └── avocook-timer-notifications/  # Native timer notifications

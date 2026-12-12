@@ -131,7 +131,7 @@ Se AvoCook ti è utile, puoi contribuire a coprire le spese:
 
 ## Sito web
 
-Il sito è in `site/`, con i testi in sei lingue in `site/main.js`. Il comando seguente prepara gli stessi file di GitHub Pages, schermate comprese. Il sito viene pubblicato su `gh-pages` con i push a `main` o tramite il workflow manuale Deploy site; un push solo a questo ramo non pubblica il sito.
+Il sito è in `site/`, con i testi in sette lingue in `site/main.js`. Il comando seguente prepara gli stessi file di GitHub Pages, schermate comprese. Il sito viene pubblicato su `gh-pages` con i push a `main` o tramite il workflow manuale Deploy site; un push solo a questo ramo non pubblica il sito.
 
 ```bash
 node tools/scripts/build-site.mjs
