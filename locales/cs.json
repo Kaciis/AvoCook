@@ -1,0 +1,12 @@
+{
+  "NSCalendarsUsageDescription": "AvoCook potřebuje přístup ke kalendáři, protože sdílí stejnou systémovou součást jako připomínky, které slouží pro vaše nákupní seznamy.",
+  "NSCalendarsFullAccessUsageDescription": "AvoCook potřebuje přístup ke kalendáři, protože sdílí stejnou systémovou součást jako připomínky, které slouží pro vaše nákupní seznamy.",
+  "NSRemindersUsageDescription": "AvoCook používá vaše připomínky k exportu a synchronizaci nákupních seznamů.",
+  "NSRemindersFullAccessUsageDescription": "AvoCook používá vaše připomínky k exportu a synchronizaci nákupních seznamů.",
+  "NSPhotoLibraryUsageDescription": "Vyberte fotku jako obrázek k receptu nebo pro načtení vyfoceného receptu.",
+  "NSPhotoLibraryAddUsageDescription": "Ukládejte obrázky receptů do knihovny fotek.",
+  "NSLocalNetworkUsageDescription": "Připojte AvoCook k serveru Nextcloud v místní síti.",
+  "NSCameraUsageDescription": "Vyfoťte recept nebo naskenujte čárový kód potraviny.",
+  "NSMicrophoneUsageDescription": "Hlasem můžete přepínat kroky nebo spustit časovač. Hlasové příkazy jsou volitelné a zvuk se zpracovává ve vašem zařízení.",
+  "NSSpeechRecognitionUsageDescription": "Hlasové příkazy se rozpoznávají ve vašem zařízení. Zvuk se neodesílá na žádný server."
+}
